@@ -47,3 +47,48 @@ navigation.querySelectorAll("a").forEach(link => {
     navigation.classList.remove("open");
   });
 });
+
+// DARK MODE
+
+const themeToggle = document.getElementById("themeToggle");
+const body = document.body;
+
+// خواندن تم ذخیره‌شده
+const savedTheme = localStorage.getItem("dadgostar-theme");
+
+// اعمال تم اولیه
+if (savedTheme === "dark") {
+  body.classList.add("dark-mode");
+}
+
+// تغییر آیکون
+function updateThemeIcon() {
+  const isDark = body.classList.contains("dark-mode");
+
+  themeToggle.innerHTML = isDark
+    ? '<i data-lucide="sun"></i>'
+    : '<i data-lucide="moon"></i>';
+
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "فعال کردن حالت روشن" : "فعال کردن حالت تاریک"
+  );
+
+  lucide.createIcons();
+}
+
+updateThemeIcon();
+
+// تغییر تم با کلیک
+themeToggle.addEventListener("click", () => {
+  body.classList.toggle("dark-mode");
+
+  const isDark = body.classList.contains("dark-mode");
+
+  localStorage.setItem(
+    "dadgostar-theme",
+    isDark ? "dark" : "light"
+  );
+
+  updateThemeIcon();
+});
